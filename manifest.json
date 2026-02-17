@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Qualtrics AI Survey Auto-Filler",
+  "version": "1.0.0",
+  "description": "Automatically selects AI-generated answers for visible Qualtrics radio questions and advances pages.",
+  "permissions": ["storage"],
+  "host_permissions": ["*://*.qualtrics.com/*", "https://api.openai.com/*"],
+  "action": {
+    "default_title": "Qualtrics AI Settings",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.qualtrics.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
